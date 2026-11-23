@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="220dp"
+    android:viewportWidth="360"
+    android:viewportHeight="220">
+
+    <!-- Gelombang belakang (biru muda) -->
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="@color/primary_light"
+        android:pathData="M0,0H360V185C300,215 240,160 180,188C120,216 60,170 0,198Z" />
+
+    <!-- Gelombang depan (indigo) -->
+    <path
+        android:fillColor="@color/primary_blue"
+        android:pathData="M0,0H360V165C300,195 240,140 180,168C120,196 60,150 0,178Z" />
+</vector>

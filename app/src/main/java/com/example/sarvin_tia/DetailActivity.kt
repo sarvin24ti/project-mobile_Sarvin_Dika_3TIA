@@ -8,6 +8,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.sarvin_tia.databinding.ActivityDetailBinding
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class DetailActivity : AppCompatActivity() {
 
@@ -16,21 +19,35 @@ class DetailActivity : AppCompatActivity() {
     private var timeLeftInMillis: Long = 45000 // 45 detik sesuai Figma
     private var isTimerRunning = false
 
+    // Data latihan yang sedang dikerjakan (untuk disimpan ke Room)
+    private var totalDetik = 45
+    private var namaGerakan = "Tahan posisi papan"
+    private var gambarNama = "plank"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Terima data dari Intent (ListView Latihan)
-        val namaGerakan = intent.getStringExtra("EXTRA_NAMA")
+        // Terima data dari Intent (ListView / RecyclerView)
+        val namaExtra = intent.getStringExtra("EXTRA_NAMA")
         val durasiDetik = intent.getIntExtra("EXTRA_DURASI", 45)
-        val gambarGerakan = intent.getIntExtra("EXTRA_GAMBAR", 0)
-        if (namaGerakan != null) {
-            binding.tvJudulGerakan.text = namaGerakan
+        val gambarId = intent.getIntExtra("EXTRA_GAMBAR", 0)
+        if (namaExtra != null) {
+            namaGerakan = namaExtra
+            totalDetik = durasiDetik
+            binding.tvJudulGerakan.text = namaExtra
             timeLeftInMillis = durasiDetik * 1000L
             binding.tvTimer.text = String.format("%02d:%02d", durasiDetik / 60, durasiDetik % 60)
-            if (gambarGerakan != 0) binding.imgGerakan.setImageResource(gambarGerakan)
+            if (gambarId != 0) {
+                binding.imgGerakan.setImageResource(gambarId)
+                gambarNama = try {
+                    resources.getResourceEntryName(gambarId)
+                } catch (e: Exception) {
+                    "plank"
+                }
+            }
         }
 
         setSupportActionBar(binding.toolbarDetail)
@@ -54,10 +71,37 @@ class DetailActivity : AppCompatActivity() {
             }
         }
 
+        // Akhiri latihan sebelum timer habis = BELUM SELESAI (tidak dapat XP)
         binding.btnFinishWorkout.setOnClickListener {
             countDownTimer?.cancel()
-            Toast.makeText(this, "Latihan Selesai! Kamu mendapatkan +50 XP ⚡", Toast.LENGTH_LONG).show()
+            val sudahBerjalan = totalDetik - (timeLeftInMillis / 1000).toInt()
+            val tuntas = sudahBerjalan >= totalDetik
+            simpanRiwayat(sudahBerjalan, tuntas)
+
+            val pesan = if (tuntas) {
+                "Latihan Selesai! Kamu mendapatkan +50 XP ⚡"
+            } else {
+                "Latihan dihentikan sebelum selesai. Belum dapat XP."
+            }
+            Toast.makeText(this, pesan, Toast.LENGTH_LONG).show()
             finish()
+        }
+    }
+
+    // CREATE: simpan latihan ke tabel riwayat (Room), lengkap dengan status selesai
+    private fun simpanRiwayat(detik: Int, selesai: Boolean) {
+        val waktu = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale("id", "ID")).format(Date())
+        val data = Riwayat(
+            nama = namaGerakan,
+            waktu = waktu,
+            durasiDetik = detik.coerceAtLeast(1),
+            xp = 50,
+            gambar = gambarNama,
+            selesai = selesai
+        )
+        val ctx = applicationContext
+        AppDatabase.dbExecutor.execute {
+            AppDatabase.getInstance(ctx).riwayatDao().insert(data)
         }
     }
 
@@ -72,6 +116,8 @@ class DetailActivity : AppCompatActivity() {
             override fun onFinish() {
                 isTimerRunning = false
                 binding.tvTimer.text = "00:00"
+                // Timer habis = SELESAI
+                simpanRiwayat(totalDetik, true)
                 Toast.makeText(this@DetailActivity, "Selamat! Target tercapai (+50 XP)", Toast.LENGTH_LONG).show()
                 finish()
             }

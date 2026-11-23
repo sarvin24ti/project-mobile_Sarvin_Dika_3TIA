@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema aplikasi: warna utama indigo (menggantikan ungu bawaan Material) -->
+    <style name="Theme.FitLevel" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/soft_indigo</item>
+        <item name="colorOnPrimaryContainer">@color/primary_dark</item>
+        <item name="colorSecondary">@color/primary_light</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/nav_indicator</item>
+        <item name="colorOnSecondaryContainer">@color/primary_dark</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_dark</item>
+        <item name="android:colorBackground">@color/bg_light</item>
+    </style>
+
+    <!-- Penanda tab bottom navigation -->
+    <style name="ThemeOverlay.FitLevel.Nav" parent="">
+        <item name="colorSecondaryContainer">@color/nav_indicator</item>
+    </style>
+
+    <!-- Menu titik tiga (putih, tulisan gelap) -->
+    <style name="ThemeOverlay.FitLevel.Popup" parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:textColorPrimary">@color/text_dark</item>
+        <item name="android:textColorSecondary">@color/text_grey</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="actionOverflowMenuStyle">@style/FitLevel.OverflowMenu</item>
+        <item name="popupMenuStyle">@style/FitLevel.PopupMenu</item>
+        <item name="textAppearanceLargePopupMenu">@style/FitLevel.PopupText</item>
+        <item name="textAppearanceSmallPopupMenu">@style/FitLevel.PopupText</item>
+    </style>
+
+    <style name="FitLevel.OverflowMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+        <item name="overlapAnchor">false</item>
+    </style>
+
+    <style name="FitLevel.PopupMenu" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+    </style>
+
+    <style name="FitLevel.PopupText" parent="TextAppearance.AppCompat.Widget.PopupMenu.Large">
+        <item name="android:textColor">@color/text_dark</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Chip kategori: putih berbingkai, terpilih biru indigo -->
+    <style name="FitLevel.Chip" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="rippleColor">@color/nav_indicator</item>
+        <item name="chipMinHeight">38dp</item>
+    </style>
+</resources>

@@ -44,6 +44,19 @@ class MainActivity : AppCompatActivity() {
         // Menerapkan Toolbar pada aplikasi
         setSupportActionBar(binding.toolbarMain)
 
+        // Menu titik tiga: gaya baru (putih, tulisan gelap)
+        binding.toolbarMain.popupTheme = R.style.ThemeOverlay_FitLevel_Popup
+
+        // Logo FITLEVEL di toolbar
+        val density = resources.displayMetrics.density
+        val ukuranLogo = (34 * density).toInt()
+        supportActionBar?.apply {
+            setDisplayShowHomeEnabled(true)
+            setDisplayUseLogoEnabled(true)
+            setLogo(LogoHelper.drawable(this@MainActivity, ukuranLogo))
+        }
+        binding.toolbarMain.titleMarginStart = (10 * density).toInt()
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -82,6 +95,20 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
+        // ===== AKSES CEPAT (Beranda) =====
+        binding.tileLatihan.setOnClickListener {
+            binding.bottomNav.selectedItemId = R.id.nav_latihan
+        }
+        binding.tileKategori.setOnClickListener {
+            startActivity(Intent(this, KategoriActivity::class.java))
+        }
+        binding.tileRiwayat.setOnClickListener {
+            startActivity(Intent(this, RiwayatActivity::class.java))
+        }
+        binding.tileTutorial.setOnClickListener {
+            startActivity(Intent(this, TutorialActivity::class.java))
+        }
+
         // Tombol "Ayo berlatih" dari Beranda -> buka Tab Latihan
         binding.btnAyoBerlatih.setOnClickListener {
             binding.bottomNav.selectedItemId = R.id.nav_latihan
@@ -108,6 +135,11 @@ class MainActivity : AppCompatActivity() {
         setupListTips()
         setupListGerakan()
         setupFormProfil()
+
+        // Tutorial Screen: tampil otomatis sekali saat pertama kali masuk
+        if (!sharedPref.getBoolean("tutorial_seen", false)) {
+            startActivity(Intent(this, TutorialActivity::class.java))
+        }
     }
 
     // ---------- Tab ----------
@@ -131,6 +163,18 @@ class MainActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
+            R.id.action_riwayat -> {
+                startActivity(Intent(this, RiwayatActivity::class.java))
+                true
+            }
+            R.id.action_kategori -> {
+                startActivity(Intent(this, KategoriActivity::class.java))
+                true
+            }
+            R.id.action_tutorial -> {
+                startActivity(Intent(this, TutorialActivity::class.java))
+                true
+            }
             R.id.action_reset -> {
                 binding.cbMisi1.isChecked = false
                 binding.cbMisi2.isChecked = false

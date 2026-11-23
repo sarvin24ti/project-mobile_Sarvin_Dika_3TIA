@@ -10,7 +10,7 @@
         android:label="FITLEVEL"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Material3.Light.NoActionBar"
+        android:theme="@style/Theme.FitLevel"
         tools:targetApi="31">
 
         <!-- HANYA SplashActivity yang boleh memiliki intent-filter LAUNCHER -->
@@ -23,7 +23,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Pastikan LoginActivity, MainActivity, dan DetailActivity TIDAK punya intent-filter -->
         <activity
             android:name=".LoginActivity"
             android:exported="false" />
@@ -34,6 +33,21 @@
 
         <activity
             android:name=".DetailActivity"
+            android:exported="false" />
+
+        <!-- Jelajahi kategori (Chip Group + Grid Layout) -->
+        <activity
+            android:name=".KategoriActivity"
+            android:exported="false" />
+
+        <!-- Tutorial Screen -->
+        <activity
+            android:name=".TutorialActivity"
+            android:exported="false" />
+
+        <!-- Riwayat & prestasi (TabLayout + RecyclerView + Room) -->
+        <activity
+            android:name=".RiwayatActivity"
             android:exported="false" />
 
     </application>

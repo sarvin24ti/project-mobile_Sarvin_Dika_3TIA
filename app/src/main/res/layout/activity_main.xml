@@ -10,8 +10,9 @@
         android:id="@+id/toolbarMain"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/primary_blue"
+        android:background="@drawable/bg_toolbar_gradient"
         android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:layout_constraintTop_toTopOf="parent"
         app:subtitle="Gerak kecil. Raih prestasi."
         app:subtitleTextColor="@color/secondary_cyan"
@@ -30,9 +31,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
 
-            <!-- ================= LAYOUT 1: BERANDA ================= -->
+            <!-- ================= BERANDA ================= -->
             <LinearLayout
                 android:id="@+id/layoutBeranda"
                 android:layout_width="match_parent"
@@ -40,28 +43,22 @@
                 android:orientation="vertical"
                 android:visibility="visible">
 
+                <!-- Sapaan -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        app:cardBackgroundColor="#E0E7FF"
-                        app:cardCornerRadius="25dp"
-                        app:cardElevation="0dp">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:fontFamily="sans-serif-black"
-                            android:gravity="center"
-                            android:text="MS"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="16sp" />
-                    </androidx.cardview.widget.CardView>
+                    <TextView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_avatar"
+                        android:fontFamily="sans-serif-black"
+                        android:gravity="center"
+                        android:text="MS"
+                        android:textColor="@color/white"
+                        android:textSize="16sp" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -86,28 +83,48 @@
                             android:fontFamily="sans-serif-black"
                             android:text="Hai, Sarvin 👋"
                             android:textColor="@color/text_dark"
-                            android:textSize="22sp" />
+                            android:textSize="21sp" />
                     </LinearLayout>
 
-                    <Button
+                    <androidx.appcompat.widget.AppCompatButton
                         android:id="@+id/btnLogout"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:backgroundTint="#EF4444"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_logout"
                         android:fontFamily="sans-serif-bold"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingHorizontal="16dp"
                         android:text="Logout"
                         android:textAllCaps="false"
-                        android:textColor="@color/white"
+                        android:textColor="#DC2626"
                         android:textSize="12sp" />
                 </LinearLayout>
 
-                <androidx.cardview.widget.CardView
+                <!-- Kartu level (gradasi) -->
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    app:cardBackgroundColor="@color/primary_blue"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="6dp">
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_hero_gradient"
+                    android:clipToOutline="true"
+                    android:elevation="6dp">
+
+                    <View
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="-50dp"
+                        android:layout_marginEnd="-40dp"
+                        android:background="@drawable/bg_circle_glass" />
+
+                    <View
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="bottom|start"
+                        android:layout_marginStart="-30dp"
+                        android:layout_marginBottom="-40dp"
+                        android:background="@drawable/bg_circle_glass" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -133,52 +150,43 @@
                                     android:fontFamily="sans-serif-medium"
                                     android:letterSpacing="0.05"
                                     android:text="TERUS BERKEMBANG"
-                                    android:textColor="#CBD5E1"
+                                    android:textColor="@color/secondary_cyan"
                                     android:textSize="11sp" />
 
                                 <TextView
                                     android:id="@+id/tvCurrentLevel"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="4dp"
+                                    android:layout_marginTop="2dp"
                                     android:fontFamily="sans-serif-black"
                                     android:text="Tingkat 12"
                                     android:textColor="@color/white"
                                     android:textSize="34sp" />
                             </LinearLayout>
 
-                            <androidx.cardview.widget.CardView
+                            <TextView
                                 android:layout_width="52dp"
                                 android:layout_height="52dp"
-                                app:cardBackgroundColor="#313EDB"
-                                app:cardCornerRadius="26dp"
-                                app:cardElevation="0dp">
-
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:gravity="center"
-                                    android:text="⚡"
-                                    android:textColor="@color/secondary_cyan"
-                                    android:textSize="22sp" />
-                            </androidx.cardview.widget.CardView>
+                                android:background="@drawable/bg_circle_glass"
+                                android:gravity="center"
+                                android:text="⚡"
+                                android:textSize="22sp" />
                         </LinearLayout>
 
                         <ProgressBar
                             android:id="@+id/progressXp"
                             style="?android:attr/progressBarStyleHorizontal"
                             android:layout_width="match_parent"
-                            android:layout_height="12dp"
-                            android:layout_marginTop="18dp"
+                            android:layout_height="10dp"
+                            android:layout_marginTop="16dp"
                             android:max="1500"
                             android:progress="1240"
-                            android:progressBackgroundTint="#313EDB"
-                            android:progressTint="@color/secondary_cyan" />
+                            android:progressDrawable="@drawable/progress_dark" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
+                            android:layout_marginTop="10dp"
                             android:orientation="horizontal">
 
                             <TextView
@@ -195,46 +203,175 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="260 XP ke tingkat 13"
-                                android:textColor="#CBD5E1"
+                                android:textColor="#CCFFFFFF"
                                 android:textSize="12sp" />
                         </LinearLayout>
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:cardBackgroundColor="#E0E7FF"
-                        app:cardCornerRadius="14dp"
-                        app:cardElevation="0dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/bg_pill_glass"
                             android:fontFamily="sans-serif-bold"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="6dp"
-                            android:text="🔥 7 hari beruntun"
-                            android:textColor="@color/primary_blue"
+                            android:text="🔥 7 hari beruntun • Kebiasaan baik dimulai"
+                            android:textColor="@color/white"
                             android:textSize="12sp" />
-                    </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+                </FrameLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                <!-- Akses cepat -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:fontFamily="sans-serif-black"
+                    android:text="Akses cepat"
+                    android:textColor="@color/text_dark"
+                    android:textSize="17sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal"
+                    android:weightSum="4">
+
+                    <LinearLayout
+                        android:id="@+id/tileLatihan"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:text="Kebiasaan baik dimulai."
-                        android:textColor="@color/text_grey"
-                        android:textSize="12sp" />
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:clickable="true"
+                        android:elevation="2dp"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_soft_mint"
+                            android:gravity="center"
+                            android:text="🏋️"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="sans-serif-bold"
+                            android:text="Latihan"
+                            android:textColor="@color/text_dark"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tileKategori"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:clickable="true"
+                        android:elevation="2dp"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_soft_indigo"
+                            android:gravity="center"
+                            android:text="🗂️"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="sans-serif-bold"
+                            android:text="Kategori"
+                            android:textColor="@color/text_dark"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tileRiwayat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:clickable="true"
+                        android:elevation="2dp"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_soft_amber"
+                            android:gravity="center"
+                            android:text="📊"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="sans-serif-bold"
+                            android:text="Riwayat"
+                            android:textColor="@color/text_dark"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/tileTutorial"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:clickable="true"
+                        android:elevation="2dp"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_soft_rose"
+                            android:gravity="center"
+                            android:text="💡"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="sans-serif-bold"
+                            android:text="Tutorial"
+                            android:textColor="@color/text_dark"
+                            android:textSize="11sp" />
+                    </LinearLayout>
                 </LinearLayout>
 
+                <!-- Misi harian -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -249,25 +386,27 @@
                         android:fontFamily="sans-serif-black"
                         android:text="Misi harian"
                         android:textColor="@color/text_dark"
-                        android:textSize="19sp" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:id="@+id/tvMisiCounter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
+                        android:background="@drawable/bg_soft_indigo"
+                        android:fontFamily="sans-serif-bold"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="5dp"
                         android:text="1 dari 3 selesai"
-                        android:textColor="@color/text_grey"
-                        android:textSize="13sp" />
+                        android:textColor="@color/primary_blue"
+                        android:textSize="12sp" />
                 </LinearLayout>
 
-                <!-- Misi 1 -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
+                    app:cardCornerRadius="18dp"
                     app:cardElevation="2dp">
 
                     <LinearLayout
@@ -277,20 +416,13 @@
                         android:orientation="horizontal"
                         android:padding="14dp">
 
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            app:cardBackgroundColor="#EEF2FF"
-                            app:cardCornerRadius="12dp"
-                            app:cardElevation="0dp">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:text="👟"
-                                android:textSize="20sp" />
-                        </androidx.cardview.widget.CardView>
+                        <TextView
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:background="@drawable/bg_soft_mint"
+                            android:gravity="center"
+                            android:text="👟"
+                            android:textSize="20sp" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -340,13 +472,12 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Misi 2 -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
+                    app:cardCornerRadius="18dp"
                     app:cardElevation="2dp">
 
                     <LinearLayout
@@ -356,20 +487,13 @@
                         android:orientation="horizontal"
                         android:padding="14dp">
 
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            app:cardBackgroundColor="#EEF2FF"
-                            app:cardCornerRadius="12dp"
-                            app:cardElevation="0dp">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:text="🏋️"
-                                android:textSize="20sp" />
-                        </androidx.cardview.widget.CardView>
+                        <TextView
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:background="@drawable/bg_soft_amber"
+                            android:gravity="center"
+                            android:text="🏋️"
+                            android:textSize="20sp" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -418,13 +542,12 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Misi 3 -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
+                    app:cardCornerRadius="18dp"
                     app:cardElevation="2dp">
 
                     <LinearLayout
@@ -434,20 +557,13 @@
                         android:orientation="horizontal"
                         android:padding="14dp">
 
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            app:cardBackgroundColor="#EEF2FF"
-                            app:cardCornerRadius="12dp"
-                            app:cardElevation="0dp">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:text="🧘"
-                                android:textSize="20sp" />
-                        </androidx.cardview.widget.CardView>
+                        <TextView
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:background="@drawable/bg_soft_rose"
+                            android:gravity="center"
+                            android:text="🧘"
+                            android:textSize="20sp" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -496,58 +612,43 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
+                <!-- Ajakan latihan -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-black"
-                            android:text="Siap raih prestasi baru?"
-                            android:textColor="@color/text_dark"
-                            android:textSize="16sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Seluruh tubuh • 15 mnt • +200 XP"
-                            android:textColor="@color/text_grey"
-                            android:textSize="12sp" />
-                    </LinearLayout>
+                    android:layout_marginTop="22dp"
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="↗"
-                        android:textColor="@color/primary_blue"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
+                        android:fontFamily="sans-serif-black"
+                        android:text="Siap raih prestasi baru?"
+                        android:textColor="@color/text_dark"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Seluruh tubuh • 15 mnt • +200 XP"
+                        android:textColor="@color/text_grey"
+                        android:textSize="12sp" />
                 </LinearLayout>
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnAyoBerlatih"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="12dp"
-                    android:backgroundTint="@color/primary_blue"
+                    android:background="@drawable/bg_button_primary"
                     android:fontFamily="sans-serif-bold"
                     android:text="Ayo berlatih  ➔"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
 
-                <!-- ListView simple list item: Tips latihan -->
+                <!-- ListView simple list item: Tips -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -555,19 +656,21 @@
                     android:fontFamily="sans-serif-black"
                     android:text="Tips latihan hari ini"
                     android:textColor="@color/text_dark"
-                    android:textSize="19sp" />
+                    android:textSize="17sp" />
 
                 <ListView
                     android:id="@+id/lvTips"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_card"
                     android:divider="#E2E8F0"
                     android:dividerHeight="1dp"
+                    android:elevation="2dp"
                     android:scrollbars="none" />
             </LinearLayout>
 
-            <!-- ================= LAYOUT 2: LATIHAN ================= -->
+            <!-- ================= LATIHAN ================= -->
             <LinearLayout
                 android:id="@+id/layoutLatihan"
                 android:layout_width="match_parent"
@@ -590,9 +693,11 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:letterSpacing="0.05"
                             android:text="GERAK AKTIF SETIAP HARI"
                             android:textColor="@color/text_grey"
-                            android:textSize="12sp" />
+                            android:textSize="11sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -600,23 +705,33 @@
                             android:fontFamily="sans-serif-black"
                             android:text="Ayo jadi lebih kuat."
                             android:textColor="@color/text_dark"
-                            android:textSize="26sp" />
+                            android:textSize="25sp" />
                     </LinearLayout>
 
-                    <ImageView
-                        android:layout_width="54dp"
-                        android:layout_height="54dp"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/fitnes" />
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="26dp"
+                        app:cardElevation="3dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="6dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/fitnes" />
+                    </androidx.cardview.widget.CardView>
                 </LinearLayout>
 
+                <!-- Banner -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
-                    android:layout_height="175dp"
+                    android:layout_height="190dp"
                     android:layout_marginTop="16dp"
-                    app:cardBackgroundColor="#0F172A"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="4dp">
+                    app:cardBackgroundColor="@color/primary_dark"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="6dp">
 
                     <RelativeLayout
                         android:layout_width="match_parent"
@@ -625,58 +740,101 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:alpha="0.65"
                             android:scaleType="centerCrop"
                             android:src="@drawable/gymmm" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_scrim" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:gravity="center_vertical"
+                            android:gravity="bottom"
                             android:orientation="vertical"
-                            android:padding="20dp">
+                            android:padding="18dp">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill_glass"
                                 android:fontFamily="sans-serif-bold"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"
                                 android:text="PILIHAN HARI INI"
                                 android:textColor="@color/secondary_cyan"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:fontFamily="sans-serif-black"
-                                android:text="Latihan seluruh tubuh"
-                                android:textColor="@color/white"
-                                android:textSize="24sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="6dp"
-                                android:text="15 mnt • Pemula • Tanpa alat"
-                                android:textColor="#E2E8F0"
-                                android:textSize="13sp" />
+                                android:textSize="11sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
-                                android:fontFamily="sans-serif-bold"
-                                android:text="⚡ Raih 200 XP"
-                                android:textColor="@color/secondary_cyan"
-                                android:textSize="13sp" />
+                                android:fontFamily="sans-serif-black"
+                                android:text="Latihan seluruh tubuh"
+                                android:textColor="@color/white"
+                                android:textSize="24sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_pill_glass"
+                                    android:paddingHorizontal="10dp"
+                                    android:paddingVertical="4dp"
+                                    android:text="⏱ 15 mnt"
+                                    android:textColor="@color/white"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:background="@drawable/bg_pill_glass"
+                                    android:paddingHorizontal="10dp"
+                                    android:paddingVertical="4dp"
+                                    android:text="🌱 Pemula"
+                                    android:textColor="@color/white"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:background="@drawable/bg_pill_glass"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:paddingHorizontal="10dp"
+                                    android:paddingVertical="4dp"
+                                    android:text="⚡ Raih 200 XP"
+                                    android:textColor="#FFD166"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
                         </LinearLayout>
                     </RelativeLayout>
                 </androidx.cardview.widget.CardView>
 
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnMulaiTimer"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:fontFamily="sans-serif-bold"
+                    android:text="Mulai latihan cepat  ▶"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <!-- ListView custom adapter: Pilih gerakan -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="22dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -685,312 +843,21 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:fontFamily="sans-serif-black"
-                        android:text="Gerakan latihan"
+                        android:text="Pilih gerakan"
                         android:textColor="@color/text_dark"
-                        android:textSize="18sp" />
+                        android:textSize="17sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="4 gerakan"
-                        android:textColor="@color/text_grey"
-                        android:textSize="13sp" />
+                        android:background="@drawable/bg_soft_mint"
+                        android:fontFamily="sans-serif-bold"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="5dp"
+                        android:text="6 gerakan"
+                        android:textColor="#0F766E"
+                        android:textSize="12sp" />
                 </LinearLayout>
-
-                <!-- 1. Lompat bintang -->
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            app:cardCornerRadius="12dp"
-                            app:cardElevation="0dp">
-
-                            <ImageView
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/bintang" />
-                        </androidx.cardview.widget.CardView>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-bold"
-                                android:text="Lompat bintang"
-                                android:textColor="@color/text_dark"
-                                android:textSize="15sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="3 set • 30 dtk • Kardio"
-                                android:textColor="@color/text_grey"
-                                android:textSize="12sp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="#EEF2FF"
-                            android:fontFamily="sans-serif-bold"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="5dp"
-                            android:text="+50 XP"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <!-- 2. Jongkok tanpa beban -->
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            app:cardCornerRadius="12dp"
-                            app:cardElevation="0dp">
-
-                            <ImageView
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/jongkok" />
-                        </androidx.cardview.widget.CardView>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-bold"
-                                android:text="Jongkok tanpa beban"
-                                android:textColor="@color/text_dark"
-                                android:textSize="15sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="3 set • 12 kali • Tubuh bawah"
-                                android:textColor="@color/text_grey"
-                                android:textSize="12sp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="#EEF2FF"
-                            android:fontFamily="sans-serif-bold"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="5dp"
-                            android:text="+50 XP"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <!-- 3. Tekuk dorong -->
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            app:cardCornerRadius="12dp"
-                            app:cardElevation="0dp">
-
-                            <ImageView
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/tekuk" />
-                        </androidx.cardview.widget.CardView>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-bold"
-                                android:text="Tekuk dorong"
-                                android:textColor="@color/text_dark"
-                                android:textSize="15sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="3 set • 10 kali • Tubuh atas"
-                                android:textColor="@color/text_grey"
-                                android:textSize="12sp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="#EEF2FF"
-                            android:fontFamily="sans-serif-bold"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="5dp"
-                            android:text="+50 XP"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <!-- 4. Tahan posisi papan -->
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            app:cardCornerRadius="12dp"
-                            app:cardElevation="0dp">
-
-                            <ImageView
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/plank" />
-                        </androidx.cardview.widget.CardView>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-bold"
-                                android:text="Tahan posisi papan"
-                                android:textColor="@color/text_dark"
-                                android:textSize="15sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="3 set • 45 dtk • Otot inti"
-                                android:textColor="@color/text_grey"
-                                android:textSize="12sp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="#EEF2FF"
-                            android:fontFamily="sans-serif-bold"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="5dp"
-                            android:text="+50 XP"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="16dp"
-                    android:text="Tingkat 12 • 260 XP lagi untuk naik tingkat"
-                    android:textColor="@color/text_grey"
-                    android:textSize="12sp" />
-
-                <Button
-                    android:id="@+id/btnMulaiTimer"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="10dp"
-                    android:backgroundTint="@color/primary_blue"
-                    android:fontFamily="sans-serif-bold"
-                    android:text="Mulai latihan  ▶"
-                    android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    android:textSize="16sp" />
-
-                <!-- ListView custom adapter: Semua gerakan -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:fontFamily="sans-serif-black"
-                    android:text="Semua gerakan"
-                    android:textColor="@color/text_dark"
-                    android:textSize="19sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -1008,9 +875,18 @@
                     android:divider="@android:color/transparent"
                     android:dividerHeight="0dp"
                     android:scrollbars="none" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="14dp"
+                    android:text="Tingkat 12 • 260 XP lagi untuk naik tingkat"
+                    android:textColor="@color/text_grey"
+                    android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- ================= LAYOUT 3: PROFIL ================= -->
+            <!-- ================= PROFIL ================= -->
             <LinearLayout
                 android:id="@+id/layoutProfil"
                 android:layout_width="match_parent"
@@ -1031,223 +907,272 @@
                         android:fontFamily="sans-serif-black"
                         android:text="Perjalananmu"
                         android:textColor="@color/text_dark"
-                        android:textSize="28sp" />
+                        android:textSize="26sp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_soft_indigo"
+                        android:gravity="center"
                         android:text="⚙️"
-                        android:textSize="20sp" />
+                        android:textSize="18sp" />
                 </LinearLayout>
 
-                <LinearLayout
+                <!-- Kartu profil (gradasi) -->
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_hero_gradient"
+                    android:clipToOutline="true"
+                    android:elevation="6dp">
 
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="68dp"
-                        android:layout_height="68dp"
-                        app:cardBackgroundColor="#EEF2FF"
-                        app:cardCornerRadius="34dp"
-                        app:cardElevation="0dp">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:fontFamily="sans-serif-black"
-                            android:gravity="center"
-                            android:text="MS"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="22sp" />
-                    </androidx.cardview.widget.CardView>
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-black"
-                            android:text="Sarvin"
-                            android:textColor="@color/text_dark"
-                            android:textSize="22sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Aktif bergerak sejak September 2026"
-                            android:textColor="@color/text_grey"
-                            android:textSize="12sp" />
-
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            app:cardBackgroundColor="#E0E7FF"
-                            app:cardCornerRadius="12dp"
-                            app:cardElevation="0dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-bold"
-                                android:paddingHorizontal="10dp"
-                                android:paddingVertical="4dp"
-                                android:text="⚡ Tingkat 12 • Atlet pemula"
-                                android:textColor="@color/primary_blue"
-                                android:textSize="11sp" />
-                        </androidx.cardview.widget.CardView>
-                    </LinearLayout>
-                </LinearLayout>
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="18dp"
-                    app:cardElevation="2dp">
+                    <View
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="-50dp"
+                        android:layout_marginEnd="-40dp"
+                        android:background="@drawable/bg_circle_glass" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="18dp">
+                        android:padding="20dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal">
 
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:fontFamily="sans-serif-black"
-                                android:text="1.240 / 1.500 XP"
-                                android:textColor="@color/text_dark"
-                                android:textSize="14sp" />
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                app:cardBackgroundColor="@color/white"
+                                app:cardCornerRadius="32dp"
+                                app:cardElevation="0dp">
 
-                            <TextView
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:fontFamily="sans-serif-black"
+                                    android:gravity="center"
+                                    android:text="MS"
+                                    android:textColor="@color/primary_blue"
+                                    android:textSize="20sp" />
+                            </androidx.cardview.widget.CardView>
+
+                            <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-bold"
-                                android:text="Berikutnya: Tingkat 13"
-                                android:textColor="@color/primary_blue"
-                                android:textSize="12sp" />
+                                android:layout_marginStart="14dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-black"
+                                    android:text="Sarvin"
+                                    android:textColor="@color/white"
+                                    android:textSize="22sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Aktif bergerak sejak September 2026"
+                                    android:textColor="#CCFFFFFF"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:background="@drawable/bg_pill_glass"
+                                    android:fontFamily="sans-serif-bold"
+                                    android:paddingHorizontal="10dp"
+                                    android:paddingVertical="4dp"
+                                    android:text="⚡ Tingkat 12 • Atlet pemula"
+                                    android:textColor="@color/secondary_cyan"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
                         </LinearLayout>
 
                         <ProgressBar
                             style="?android:attr/progressBarStyleHorizontal"
                             android:layout_width="match_parent"
                             android:layout_height="10dp"
-                            android:layout_marginTop="12dp"
+                            android:layout_marginTop="18dp"
                             android:max="1500"
                             android:progress="1240"
-                            android:progressBackgroundTint="#E2E8F0"
-                            android:progressTint="@color/secondary_cyan" />
+                            android:progressDrawable="@drawable/progress_dark" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:text="260 XP lagi menuju pencapaian berikutnya."
-                            android:textColor="@color/text_grey"
-                            android:textSize="12sp" />
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="sans-serif-bold"
+                                android:text="1.240 / 1.500 XP"
+                                android:textColor="@color/white"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Berikutnya: Tingkat 13"
+                                android:textColor="#CCFFFFFF"
+                                android:textSize="12sp" />
+                        </LinearLayout>
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </FrameLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:orientation="horizontal"
-                    android:paddingVertical="8dp">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-black"
-                            android:text="24"
-                            android:textColor="@color/secondary_cyan"
-                            android:textSize="28sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Latihan"
-                            android:textColor="@color/text_grey"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-black"
-                            android:text="7"
-                            android:textColor="@color/secondary_cyan"
-                            android:textSize="28sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Hari beruntun"
-                            android:textColor="@color/text_grey"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-black"
-                            android:text="86 rb"
-                            android:textColor="@color/secondary_cyan"
-                            android:textSize="28sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Total langkah"
-                            android:textColor="@color/text_grey"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
+                <!-- Statistik -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="14dp">
+
+                            <TextView
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/bg_soft_mint"
+                                android:gravity="center"
+                                android:text="🏋️"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="sans-serif-black"
+                                android:text="24"
+                                android:textColor="@color/text_dark"
+                                android:textSize="22sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Latihan"
+                                android:textColor="@color/text_grey"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="5dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="14dp">
+
+                            <TextView
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/bg_soft_amber"
+                                android:gravity="center"
+                                android:text="🔥"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="sans-serif-black"
+                                android:text="7"
+                                android:textColor="@color/text_dark"
+                                android:textSize="22sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Hari beruntun"
+                                android:textColor="@color/text_grey"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="2dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingVertical="14dp">
+
+                            <TextView
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/bg_soft_indigo"
+                                android:gravity="center"
+                                android:text="👟"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="sans-serif-black"
+                                android:text="86 rb"
+                                android:textColor="@color/text_dark"
+                                android:textSize="22sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Total langkah"
+                                android:textColor="@color/text_grey"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- Prestasi -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -1263,51 +1188,42 @@
                             android:fontFamily="sans-serif-black"
                             android:text="Prestasi yang kamu raih"
                             android:textColor="@color/text_dark"
-                            android:textSize="19sp" />
+                            android:textSize="17sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
                             android:text="Langkah kecil. Semangat berkelanjutan."
                             android:textColor="@color/text_grey"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <androidx.cardview.widget.CardView
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        app:cardBackgroundColor="#E2E8F0"
-                        app:cardCornerRadius="12dp"
-                        app:cardElevation="0dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-black"
-                            android:paddingHorizontal="12dp"
-                            android:paddingVertical="6dp"
-                            android:text="4 / 6"
-                            android:textColor="@color/text_dark"
-                            android:textSize="12sp" />
-                    </androidx.cardview.widget.CardView>
+                        android:background="@drawable/bg_soft_indigo"
+                        android:fontFamily="sans-serif-black"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="5dp"
+                        android:text="4 / 6"
+                        android:textColor="@color/primary_blue"
+                        android:textSize="12sp" />
                 </LinearLayout>
 
-                <!-- GRID PRESTASI BARIS 1 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="12dp"
                     android:orientation="horizontal"
                     android:weightSum="3">
 
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
-                        android:layout_height="125dp"
-                        android:layout_marginEnd="6dp"
+                        android:layout_height="120dp"
+                        android:layout_marginEnd="5dp"
                         android:layout_weight="1"
                         app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="18dp"
                         app:cardElevation="2dp">
 
                         <LinearLayout
@@ -1317,27 +1233,19 @@
                             android:orientation="vertical"
                             android:padding="8dp">
 
-                            <androidx.cardview.widget.CardView
+                            <TextView
                                 android:layout_width="42dp"
                                 android:layout_height="42dp"
-                                app:cardBackgroundColor="#EEF2FF"
-                                app:cardCornerRadius="21dp"
-                                app:cardElevation="0dp">
-
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:gravity="center"
-                                    android:text="🚩"
-                                    android:textSize="18sp" />
-                            </androidx.cardview.widget.CardView>
+                                android:background="@drawable/bg_soft_mint"
+                                android:gravity="center"
+                                android:text="🚩"
+                                android:textSize="18sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:fontFamily="sans-serif-bold"
-                                android:gravity="center"
                                 android:text="Langkah awal"
                                 android:textColor="@color/text_dark"
                                 android:textSize="12sp" />
@@ -1345,8 +1253,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:gravity="center"
                                 android:text="Latihan pertama"
                                 android:textColor="@color/text_grey"
                                 android:textSize="10sp" />
@@ -1355,11 +1261,11 @@
 
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
-                        android:layout_height="125dp"
-                        android:layout_marginHorizontal="3dp"
+                        android:layout_height="120dp"
+                        android:layout_marginHorizontal="5dp"
                         android:layout_weight="1"
                         app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="18dp"
                         app:cardElevation="2dp">
 
                         <LinearLayout
@@ -1369,27 +1275,19 @@
                             android:orientation="vertical"
                             android:padding="8dp">
 
-                            <androidx.cardview.widget.CardView
+                            <TextView
                                 android:layout_width="42dp"
                                 android:layout_height="42dp"
-                                app:cardBackgroundColor="#EEF2FF"
-                                app:cardCornerRadius="21dp"
-                                app:cardElevation="0dp">
-
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:gravity="center"
-                                    android:text="🔥"
-                                    android:textSize="18sp" />
-                            </androidx.cardview.widget.CardView>
+                                android:background="@drawable/bg_soft_amber"
+                                android:gravity="center"
+                                android:text="🔥"
+                                android:textSize="18sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:fontFamily="sans-serif-bold"
-                                android:gravity="center"
                                 android:text="Membara"
                                 android:textColor="@color/text_dark"
                                 android:textSize="12sp" />
@@ -1397,8 +1295,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:gravity="center"
                                 android:text="7 hari beruntun"
                                 android:textColor="@color/text_grey"
                                 android:textSize="10sp" />
@@ -1407,11 +1303,11 @@
 
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
-                        android:layout_height="125dp"
-                        android:layout_marginStart="6dp"
+                        android:layout_height="120dp"
+                        android:layout_marginStart="5dp"
                         android:layout_weight="1"
                         app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="18dp"
                         app:cardElevation="2dp">
 
                         <LinearLayout
@@ -1421,27 +1317,19 @@
                             android:orientation="vertical"
                             android:padding="8dp">
 
-                            <androidx.cardview.widget.CardView
+                            <TextView
                                 android:layout_width="42dp"
                                 android:layout_height="42dp"
-                                app:cardBackgroundColor="#EEF2FF"
-                                app:cardCornerRadius="21dp"
-                                app:cardElevation="0dp">
-
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:gravity="center"
-                                    android:text="👟"
-                                    android:textSize="18sp" />
-                            </androidx.cardview.widget.CardView>
+                                android:background="@drawable/bg_soft_indigo"
+                                android:gravity="center"
+                                android:text="👟"
+                                android:textSize="18sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:fontFamily="sans-serif-bold"
-                                android:gravity="center"
                                 android:text="Bintang langkah"
                                 android:textColor="@color/text_dark"
                                 android:textSize="12sp" />
@@ -1449,8 +1337,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:gravity="center"
                                 android:text="50 rb langkah"
                                 android:textColor="@color/text_grey"
                                 android:textSize="10sp" />
@@ -1458,7 +1344,6 @@
                     </androidx.cardview.widget.CardView>
                 </LinearLayout>
 
-                <!-- GRID PRESTASI BARIS 2 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -1468,11 +1353,11 @@
 
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
-                        android:layout_height="125dp"
-                        android:layout_marginEnd="6dp"
+                        android:layout_height="120dp"
+                        android:layout_marginEnd="5dp"
                         android:layout_weight="1"
                         app:cardBackgroundColor="@color/white"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="18dp"
                         app:cardElevation="2dp">
 
                         <LinearLayout
@@ -1482,27 +1367,19 @@
                             android:orientation="vertical"
                             android:padding="8dp">
 
-                            <androidx.cardview.widget.CardView
+                            <TextView
                                 android:layout_width="42dp"
                                 android:layout_height="42dp"
-                                app:cardBackgroundColor="#EEF2FF"
-                                app:cardCornerRadius="21dp"
-                                app:cardElevation="0dp">
-
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:gravity="center"
-                                    android:text="⚡"
-                                    android:textSize="18sp" />
-                            </androidx.cardview.widget.CardView>
+                                android:background="@drawable/bg_soft_rose"
+                                android:gravity="center"
+                                android:text="⚡"
+                                android:textSize="18sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:fontFamily="sans-serif-bold"
-                                android:gravity="center"
                                 android:text="Naik tingkat"
                                 android:textColor="@color/text_dark"
                                 android:textSize="12sp" />
@@ -1510,8 +1387,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:gravity="center"
                                 android:text="Raih tingkat 10"
                                 android:textColor="@color/text_grey"
                                 android:textSize="10sp" />
@@ -1520,11 +1395,11 @@
 
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
-                        android:layout_height="125dp"
-                        android:layout_marginHorizontal="3dp"
+                        android:layout_height="120dp"
+                        android:layout_marginHorizontal="5dp"
                         android:layout_weight="1"
                         app:cardBackgroundColor="#F1F5F9"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="18dp"
                         app:cardElevation="0dp">
 
                         <LinearLayout
@@ -1534,27 +1409,19 @@
                             android:orientation="vertical"
                             android:padding="8dp">
 
-                            <androidx.cardview.widget.CardView
+                            <TextView
                                 android:layout_width="42dp"
                                 android:layout_height="42dp"
-                                app:cardBackgroundColor="#E2E8F0"
-                                app:cardCornerRadius="21dp"
-                                app:cardElevation="0dp">
-
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:gravity="center"
-                                    android:text="🔒"
-                                    android:textSize="16sp" />
-                            </androidx.cardview.widget.CardView>
+                                android:background="@drawable/bg_soft_grey"
+                                android:gravity="center"
+                                android:text="🔒"
+                                android:textSize="16sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:fontFamily="sans-serif-bold"
-                                android:gravity="center"
                                 android:text="Tekad baja"
                                 android:textColor="@color/text_grey"
                                 android:textSize="12sp" />
@@ -1562,8 +1429,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:gravity="center"
                                 android:text="30 latihan"
                                 android:textColor="@color/text_grey"
                                 android:textSize="10sp" />
@@ -1572,11 +1437,11 @@
 
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
-                        android:layout_height="125dp"
-                        android:layout_marginStart="6dp"
+                        android:layout_height="120dp"
+                        android:layout_marginStart="5dp"
                         android:layout_weight="1"
                         app:cardBackgroundColor="#F1F5F9"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="18dp"
                         app:cardElevation="0dp">
 
                         <LinearLayout
@@ -1586,27 +1451,19 @@
                             android:orientation="vertical"
                             android:padding="8dp">
 
-                            <androidx.cardview.widget.CardView
+                            <TextView
                                 android:layout_width="42dp"
                                 android:layout_height="42dp"
-                                app:cardBackgroundColor="#E2E8F0"
-                                app:cardCornerRadius="21dp"
-                                app:cardElevation="0dp">
-
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:gravity="center"
-                                    android:text="🏆"
-                                    android:textSize="16sp" />
-                            </androidx.cardview.widget.CardView>
+                                android:background="@drawable/bg_soft_grey"
+                                android:gravity="center"
+                                android:text="🏆"
+                                android:textSize="16sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:fontFamily="sans-serif-bold"
-                                android:gravity="center"
                                 android:text="Tak terhentikan"
                                 android:textColor="@color/text_grey"
                                 android:textSize="12sp" />
@@ -1614,8 +1471,6 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:gravity="center"
                                 android:text="30 hari beruntun"
                                 android:textColor="@color/text_grey"
                                 android:textSize="10sp" />
@@ -1623,21 +1478,11 @@
                     </androidx.cardview.widget.CardView>
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="16dp"
-                    android:fontFamily="sans-serif-bold"
-                    android:text="Berikutnya: Tekad baja • 24 / 30 latihan"
-                    android:textColor="@color/primary_blue"
-                    android:textSize="13sp" />
-
-                <!-- Pengaturan latihan: komponen UTS -->
+                <!-- Target berikutnya -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="12dp"
                     app:cardBackgroundColor="@color/white"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="2dp">
@@ -1646,35 +1491,101 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="sans-serif-bold"
+                                android:text="Berikutnya: Tekad baja"
+                                android:textColor="@color/text_dark"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-bold"
+                                android:text="24 / 30 latihan"
+                                android:textColor="@color/primary_blue"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <ProgressBar
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="10dp"
+                            android:max="30"
+                            android:progress="24"
+                            android:progressDrawable="@drawable/progress_light" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Pengaturan latihan -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="3dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
                         android:padding="18dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-black"
-                            android:text="Pengaturan latihan"
-                            android:textColor="@color/text_dark"
-                            android:textSize="18sp" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_soft_indigo"
+                                android:gravity="center"
+                                android:text="🎯"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:fontFamily="sans-serif-black"
+                                android:text="Pengaturan latihan"
+                                android:textColor="@color/text_dark"
+                                android:textSize="17sp" />
+                        </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp"
+                            android:layout_marginTop="16dp"
                             android:fontFamily="sans-serif-medium"
                             android:text="Nama panggilan"
                             android:textColor="@color/text_dark"
-                            android:textSize="14sp" />
+                            android:textSize="13sp" />
 
                         <EditText
                             android:id="@+id/etNamaProfil"
                             android:layout_width="match_parent"
-                            android:layout_height="52dp"
+                            android:layout_height="50dp"
                             android:layout_marginTop="6dp"
-                            android:background="@android:drawable/editbox_background_normal"
+                            android:background="@drawable/bg_input"
                             android:hint="Masukkan nama"
                             android:inputType="textPersonName"
                             android:paddingHorizontal="16dp"
                             android:textColor="@color/text_dark"
+                            android:textColorHint="#94A3B8"
                             android:textSize="14sp" />
 
                         <TextView
@@ -1684,13 +1595,30 @@
                             android:fontFamily="sans-serif-medium"
                             android:text="Target latihan"
                             android:textColor="@color/text_dark"
-                            android:textSize="14sp" />
+                            android:textSize="13sp" />
 
-                        <Spinner
-                            android:id="@+id/spTarget"
+                        <FrameLayout
                             android:layout_width="match_parent"
-                            android:layout_height="52dp"
-                            android:layout_marginTop="6dp" />
+                            android:layout_height="50dp"
+                            android:layout_marginTop="6dp"
+                            android:background="@drawable/bg_input">
+
+                            <Spinner
+                                android:id="@+id/spTarget"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@android:color/transparent"
+                                android:paddingHorizontal="8dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="end|center_vertical"
+                                android:layout_marginEnd="16dp"
+                                android:text="▾"
+                                android:textColor="@color/text_grey"
+                                android:textSize="16sp" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -1699,7 +1627,7 @@
                             android:fontFamily="sans-serif-medium"
                             android:text="Jenis kelamin"
                             android:textColor="@color/text_dark"
-                            android:textSize="14sp" />
+                            android:textSize="13sp" />
 
                         <RadioGroup
                             android:id="@+id/rgGender"
@@ -1729,7 +1657,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp"
+                            android:layout_marginTop="12dp"
                             android:orientation="horizontal">
 
                             <TextView
@@ -1739,16 +1667,19 @@
                                 android:fontFamily="sans-serif-medium"
                                 android:text="Target durasi harian"
                                 android:textColor="@color/text_dark"
-                                android:textSize="14sp" />
+                                android:textSize="13sp" />
 
                             <TextView
                                 android:id="@+id/tvMenitValue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:background="@drawable/bg_soft_indigo"
                                 android:fontFamily="sans-serif-bold"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="3dp"
                                 android:text="15 menit"
                                 android:textColor="@color/primary_blue"
-                                android:textSize="13sp" />
+                                android:textSize="12sp" />
                         </LinearLayout>
 
                         <SeekBar
@@ -1769,12 +1700,12 @@
                             android:text="Pengingat latihan harian"
                             android:textColor="@color/text_dark" />
 
-                        <Button
+                        <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnSimpanProfil"
                             android:layout_width="match_parent"
                             android:layout_height="52dp"
-                            android:layout_marginTop="16dp"
-                            android:backgroundTint="@color/primary_blue"
+                            android:layout_marginTop="18dp"
+                            android:background="@drawable/bg_button_primary"
                             android:fontFamily="sans-serif-bold"
                             android:text="Simpan pengaturan"
                             android:textAllCaps="false"
@@ -1787,13 +1718,13 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- BOTTOM NAVIGATION BAR (Material) -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
         android:elevation="8dp"
+        android:theme="@style/ThemeOverlay.FitLevel.Nav"
         app:itemIconTint="@color/nav_item_color"
         app:itemTextColor="@color/nav_item_color"
         app:labelVisibilityMode="labeled"

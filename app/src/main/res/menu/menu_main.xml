@@ -2,6 +2,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_riwayat"
+        android:title="Riwayat &amp; prestasi"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_kategori"
+        android:title="Jelajahi kategori"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_tutorial"
+        android:title="Tutorial aplikasi"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_reset"
         android:title="Reset misi harian"
         app:showAsAction="never" />

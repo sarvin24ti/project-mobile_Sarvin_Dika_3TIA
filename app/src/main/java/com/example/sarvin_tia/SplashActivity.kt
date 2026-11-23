@@ -12,6 +12,19 @@ import com.example.sarvin_tia.databinding.ActivitySplashBinding
 class SplashActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySplashBinding
+    private val handler = Handler(Looper.getMainLooper())
+    private val navigateRunnable = Runnable {
+        val sharedPref = getSharedPreferences("FitLevelPref", Context.MODE_PRIVATE)
+        val isLogin = sharedPref.getBoolean("isLogin", false)
+
+        val targetActivity = if (isLogin) {
+            MainActivity::class.java
+        } else {
+            LoginActivity::class.java
+        }
+        startActivity(Intent(this, targetActivity))
+        finish()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,19 +32,11 @@ class SplashActivity : AppCompatActivity() {
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Delay 3 detik (2000 ms) lalu cek status isLogin di SharedPreferences
-        Handler(Looper.getMainLooper()).postDelayed({
-            val sharedPref = getSharedPreferences("FitLevelPref", Context.MODE_PRIVATE)
-            val isLogin = sharedPref.getBoolean("isLogin", false)
+        handler.postDelayed(navigateRunnable, 2000)
+    }
 
-            if (isLogin) {
-                // Jika sudah login, langsung ke MainActivity
-                startActivity(Intent(this, MainActivity::class.java))
-            } else {
-                // Jika belum login, arahkan ke LoginActivity
-                startActivity(Intent(this, LoginActivity::class.java))
-            }
-            finish()
-        }, 2000)
+    override fun onDestroy() {
+        super.onDestroy()
+        handler.removeCallbacks(navigateRunnable)
     }
 }
