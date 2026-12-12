@@ -21,6 +21,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.sarvin_tia.databinding.ActivityMainBinding
+import com.example.sarvin_tia.latihan_custom.LatihanCustomActivity
 import com.google.android.material.snackbar.Snackbar
 
 class MainActivity : AppCompatActivity() {
@@ -85,14 +86,27 @@ class MainActivity : AppCompatActivity() {
         binding.cbMisi2.setOnCheckedChangeListener { _, _ -> updateMissionProgress() }
         binding.cbMisi3.setOnCheckedChangeListener { _, _ -> updateMissionProgress() }
 
-        // ===== BOTTOM NAVIGATION (Beranda, Latihan, Profil) =====
+        // ===== BOTTOM NAVIGATION (Beranda, Latihan, Profil, Kustom) =====
         binding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_beranda -> showTab(1)
-                R.id.nav_latihan -> showTab(2)
-                R.id.nav_profil -> showTab(3)
+                R.id.nav_beranda -> {
+                    showTab(1)
+                    true
+                }
+                R.id.nav_latihan -> {
+                    showTab(2)
+                    true
+                }
+                R.id.nav_profil -> {
+                    showTab(3)
+                    true
+                }
+                R.id.nav_kustom -> {
+                    startActivity(Intent(this, LatihanCustomActivity::class.java))
+                    false
+                }
+                else -> false
             }
-            true
         }
 
         // ===== AKSES CEPAT (Beranda) =====
