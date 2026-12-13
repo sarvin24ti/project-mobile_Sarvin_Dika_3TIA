@@ -65,6 +65,7 @@
             android:id="@+id/chipGroupKategori"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            app:chipSpacingHorizontal="8dp"
             app:selectionRequired="true"
             app:singleLine="true"
             app:singleSelection="true"
@@ -72,7 +73,7 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSemua"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/FitLevel.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
@@ -80,42 +81,42 @@
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipKardio"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/FitLevel.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Kardio" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAtas"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/FitLevel.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tubuh atas" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBawah"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/FitLevel.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tubuh bawah" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipInti"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/FitLevel.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Otot inti" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBesar"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/FitLevel.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Otot besar" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSeluruh"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/FitLevel.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Seluruh tubuh" />

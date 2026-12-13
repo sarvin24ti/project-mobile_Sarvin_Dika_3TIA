@@ -3,8 +3,12 @@ package com.example.sarvin_tia.latihan_custom
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.sarvin_tia.R
 import com.example.sarvin_tia.data.api.RetrofitClient
@@ -17,8 +21,17 @@ class LatihanCustomFormActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = false
         val binding = ActivityLatihanCustomFormBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
+            binding.toolbar.setPadding(0, systemBars.top, 0, 0)
+            insets
+        }
 
         val isEdit = intent.hasExtra("id")
         val latihanId = intent.getLongExtra("id", 0L)

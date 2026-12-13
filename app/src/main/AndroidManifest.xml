@@ -31,26 +31,30 @@
             android:exported="false" />
 
         <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="false" />
 
         <activity
-            android:name=".DetailActivity"
+            android:name=".latihan.DetailActivity"
             android:exported="false" />
 
         <!-- Jelajahi kategori (Chip Group + Grid Layout) -->
         <activity
-            android:name=".KategoriActivity"
+            android:name=".latihan.KategoriActivity"
             android:exported="false" />
 
         <!-- Tutorial Screen -->
         <activity
-            android:name=".TutorialActivity"
+            android:name=".latihan.TutorialActivity"
             android:exported="false" />
 
         <!-- Riwayat & prestasi (TabLayout + RecyclerView + Room) -->
         <activity
-            android:name=".RiwayatActivity"
+            android:name=".riwayat.RiwayatActivity"
             android:exported="false" />
 
         <!-- Latihan Kustom (REST API Supabase + Retrofit) -->

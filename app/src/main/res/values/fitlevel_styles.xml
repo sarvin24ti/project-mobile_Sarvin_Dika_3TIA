@@ -19,6 +19,20 @@
     <!-- Penanda tab bottom navigation -->
     <style name="ThemeOverlay.FitLevel.Nav" parent="">
         <item name="colorSecondaryContainer">@color/nav_indicator</item>
+        <item name="colorOnSecondaryContainer">@color/primary_blue</item>
+    </style>
+
+    <!-- Teks judul & subjudul Toolbar -->
+    <style name="FitLevel.ToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="FitLevel.ToolbarSubtitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Subtitle">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/secondary_cyan</item>
     </style>
 
     <!-- Menu titik tiga (putih, tulisan gelap) -->

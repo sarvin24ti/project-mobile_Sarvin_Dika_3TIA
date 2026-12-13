@@ -2,17 +2,21 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FB">
+    android:background="@color/bg_light">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
         android:background="@drawable/bg_toolbar_gradient"
+        android:elevation="4dp"
         app:title="FITLEVEL - Latihan Kustom"
-        app:titleTextColor="@android:color/white"
+        app:titleTextAppearance="@style/FitLevel.ToolbarTitle"
+        app:titleTextColor="@color/white"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -21,7 +25,7 @@
         android:id="@+id/rvLatihanCustom"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:padding="12dp"
+        android:padding="16dp"
         android:clipToPadding="false"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -34,7 +38,7 @@
         android:layout_height="wrap_content"
         android:text="Belum ada latihan kustom.\nTekan tombol + untuk menambah."
         android:gravity="center"
-        android:textColor="#6B7280"
+        android:textColor="@color/text_grey"
         android:textSize="14sp"
         android:visibility="gone"
         app:layout_constraintTop_toTopOf="@id/rvLatihanCustom"
@@ -49,8 +53,8 @@
         android:layout_margin="16dp"
         android:contentDescription="Tambah latihan"
         android:src="@drawable/ic_add"
-        app:backgroundTint="#2939C4"
-        app:tint="@android:color/white"
+        app:backgroundTint="@color/primary_blue"
+        app:tint="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

@@ -8,6 +8,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -36,8 +38,20 @@ class LatihanCustomFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
-        binding.toolbar.setNavigationOnClickListener { requireActivity().finish() }
+        val isEmbedded = arguments?.getBoolean(ARG_EMBEDDED, false) == true
+        if (isEmbedded) {
+            binding.toolbar.visibility = View.GONE
+        } else {
+            binding.toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+            binding.toolbar.setNavigationOnClickListener { requireActivity().finish() }
+
+            ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+                val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
+                binding.toolbar.setPadding(0, systemBars.top, 0, 0)
+                insets
+            }
+        }
 
         adapter = LatihanCustomAdapter(
             onEdit = { latihan -> openForm(latihan) },
@@ -124,5 +138,15 @@ class LatihanCustomFragment : Fragment() {
         binding.rvLatihanCustom.adapter = null
         _binding = null
         super.onDestroyView()
+    }
+
+    companion object {
+        private const val ARG_EMBEDDED = "arg_embedded"
+
+        fun newInstance(embedded: Boolean = false): LatihanCustomFragment {
+            return LatihanCustomFragment().apply {
+                arguments = Bundle().apply { putBoolean(ARG_EMBEDDED, embedded) }
+            }
+        }
     }
 }

@@ -18,8 +18,8 @@
 
         <ImageView
             android:id="@+id/ivLogoSplash"
-            android:layout_width="395dp"
-            android:layout_height="444dp"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
             android:contentDescription="Logo FITLEVEL"
             android:scaleType="fitCenter"
             android:src="@drawable/fitnes" />
