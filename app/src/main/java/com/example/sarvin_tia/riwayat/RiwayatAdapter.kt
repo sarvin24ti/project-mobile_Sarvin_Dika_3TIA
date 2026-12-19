@@ -39,7 +39,7 @@ class RiwayatAdapter(
 
         if (item.selesai) {
             // Latihan selesai: XP dihitung
-            b.tvXpRiwayat.text = "+${item.xp} XP"
+            b.tvXpRiwayat.text = if (item.selesai) "+${item.xp} XP" else "0 XP"
             b.tvXpRiwayat.setBackgroundResource(R.drawable.bg_pill_xp)
             b.tvXpRiwayat.setTextColor(ContextCompat.getColor(context, R.color.primary_blue))
             b.tvStatusRiwayat.text = "Selesai"

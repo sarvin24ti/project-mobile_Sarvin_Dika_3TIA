@@ -26,13 +26,15 @@ class PrestasiFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.rvList.layoutManager = LinearLayoutManager(requireContext())
-        binding.rvList.adapter = PrestasiAdapter(PrestasiData.list) { item ->
+        (requireActivity() as RiwayatActivity).badges.observe(viewLifecycleOwner) { list ->
+        binding.rvList.adapter = PrestasiAdapter(list) { item ->
             val status = if (item.terbuka) "Status: sudah kamu raih" else "Status: belum terbuka"
             AlertDialog.Builder(requireContext())
                 .setTitle(item.judul)
                 .setMessage("${item.deskripsi}\n\n$status")
                 .setPositiveButton("Tutup", null)
                 .show()
+        }
         }
     }
 

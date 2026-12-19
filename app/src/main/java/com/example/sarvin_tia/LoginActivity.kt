@@ -40,7 +40,7 @@ class LoginActivity : AppCompatActivity() {
         binding.tvLupaSandi.setOnClickListener {
             AlertDialog.Builder(this)
                 .setTitle("Lupa Kata Sandi")
-                .setMessage("Akun bawaan: sarvin / 123456.\nAtau silakan pilih \"Buat akun\" untuk mendaftar akun baru.")
+                .setMessage("Login menggunakan email yang terdaftar di Supabase Auth. Pemulihan kata sandi belum tersedia di aplikasi ini.")
                 .setPositiveButton("Tutup", null)
                 .show()
         }
@@ -50,12 +50,12 @@ class LoginActivity : AppCompatActivity() {
             val passwordInput = binding.etPassword.text.toString()
 
             if (emailInput.isEmpty() || passwordInput.isEmpty()) {
-                Toast.makeText(this, "Email/Username dan Kata Sandi tidak boleh kosong!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Email dan Kata Sandi tidak boleh kosong!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
             if (emailInput.contains(",") || emailInput.contains("(") || emailInput.contains(")")) {
-                Toast.makeText(this, "Format email atau username tidak valid!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Format email tidak valid!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -78,19 +78,15 @@ class LoginActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                val users = RetrofitClient.userService.findUsers(
-                    RetrofitClient.API_KEY.trim(),
-                    "(username.ilike.$emailInput,email.ilike.$emailInput)"
-                )
-
-                val matchedUser = users.firstOrNull { it.password == passwordInput }
-                if (matchedUser != null) {
-                    // Simpan cookie sesi login ke SharedPreferences
-                    SessionHelper.simpanSesi(this@LoginActivity, matchedUser)
+                val result = com.example.sarvin_tia.data.api.Auth.api.login(
+                    mapOf("email" to emailInput, "password" to passwordInput))
+                val session = result.body()
+                if (session?.access_token != null) {
+                    com.example.sarvin_tia.data.api.Auth.save(session)
 
                     Toast.makeText(
                         this@LoginActivity,
-                        "Autentikasi Berhasil! Selamat datang, ${matchedUser.nama}",
+                        "Autentikasi Berhasil! Selamat datang, ${session.user?.email}",
                         Toast.LENGTH_SHORT
                     ).show()
 
@@ -99,17 +95,10 @@ class LoginActivity : AppCompatActivity() {
                 } else {
                     Toast.makeText(
                         this@LoginActivity,
-                        "Email/Username atau Kata Sandi salah!",
+                        "Periksa email, kata sandi, dan konfirmasi email.",
                         Toast.LENGTH_LONG
                     ).show()
                 }
-            } catch (e: HttpException) {
-                Log.e("AUTH_API", "Login HTTP ${e.code()}", e)
-                AlertDialog.Builder(this@LoginActivity)
-                    .setTitle("Login Gagal (${e.code()})")
-                    .setMessage("Pastikan tabel mobile.users di Supabase sudah dibuat dan diberi izin.\n\nDetail: ${e.message()}")
-                    .setPositiveButton("OK", null)
-                    .show()
             } catch (e: Exception) {
                 Log.e("AUTH_API", "Login gagal", e)
                 AlertDialog.Builder(this@LoginActivity)

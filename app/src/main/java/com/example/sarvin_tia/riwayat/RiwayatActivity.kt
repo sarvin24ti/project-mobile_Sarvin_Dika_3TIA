@@ -7,7 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.sarvin_tia.data.AppDatabase
 import com.example.sarvin_tia.data.entity.PrestasiData
-import com.example.sarvin_tia.data.entity.RiwayatData
+import com.example.sarvin_tia.data.entity.Riwayat
 import com.example.sarvin_tia.databinding.ActivityRiwayatBinding
 import com.google.android.material.tabs.TabLayoutMediator
 
@@ -30,25 +30,16 @@ class RiwayatActivity : AppCompatActivity() {
 
         binding.tvKembali.setOnClickListener { finish() }
 
-        // Prestasi tetap dari data statis
-        val prestasi = PrestasiData.list
-        binding.tvStatPrestasi.text = "${prestasi.count { it.terbuka }}/${prestasi.size}"
-
-        // Isi data awal ke Room (sekali saja), lalu pasang TabLayout
-        val ctx = applicationContext
-        AppDatabase.dbExecutor.execute {
-            RiwayatData.isiDataAwal(ctx)
-            runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
-                pasangTab()
-                muatStatistik()
-            }
-        }
+        pasangTab()
     }
 
-    override fun onResume() {
-        super.onResume()
-        muatStatistik()
+    val badges = androidx.lifecycle.MutableLiveData<List<com.example.sarvin_tia.data.entity.Prestasi>>()
+    fun showStats(rows: List<Riwayat>) {
+        val list = PrestasiData.from(rows)
+        badges.value = list
+        binding.tvStatPrestasi.text = "${list.count { it.terbuka }}/${list.size}"
+        binding.tvStatLatihan.text = rows.count { it.selesai }.toString()
+        binding.tvStatXp.text = rows.filter { it.selesai }.sumOf { it.xp }.toString()
     }
 
     private fun pasangTab() {
@@ -58,18 +49,4 @@ class RiwayatActivity : AppCompatActivity() {
         }.attach()
     }
 
-    // Kartu ringkasan dihitung langsung dari database
-    private fun muatStatistik() {
-        val ctx = applicationContext
-        AppDatabase.dbExecutor.execute {
-            val dao = AppDatabase.getInstance(ctx).riwayatDao()
-            val jumlah = dao.jumlah()
-            val xp = dao.totalXp()
-            runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
-                binding.tvStatLatihan.text = jumlah.toString()
-                binding.tvStatXp.text = xp.toString()
-            }
-        }
-    }
 }

@@ -42,7 +42,7 @@ class RegisterActivity : AppCompatActivity() {
         binding.btnRegister.setOnClickListener {
             val nama = binding.etNamaRegister.text.toString().trim()
             val username = binding.etUsernameRegister.text.toString().trim()
-            val email = binding.etEmailRegister.text.toString().trim()
+            val email = binding.etEmailRegister.text.toString().trim().lowercase(java.util.Locale.ROOT)
             val password = binding.etPasswordRegister.text.toString()
             val confirm = binding.etConfirmPasswordRegister.text.toString()
 
@@ -97,37 +97,18 @@ class RegisterActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                val api = RetrofitClient.userService
-                val key = RetrofitClient.API_KEY.trim()
-
-                // Cek apakah username atau email sudah digunakan
-                val existing = api.findUsers(
-                    key,
-                    "(username.ilike.$username,email.ilike.$email)"
-                )
-                if (existing.isNotEmpty()) {
-                    Toast.makeText(
-                        this@RegisterActivity,
-                        "Username atau email sudah terdaftar!",
-                        Toast.LENGTH_LONG
-                    ).show()
-                    return@launch
-                }
-
-                val payload = mapOf(
-                    "nama" to nama,
-                    "username" to username,
-                    "email" to email,
-                    "password" to password
-                )
-                val response = api.registerUser(key, payload)
-
-                if (response.isSuccessful) {
-                    val createdUser = response.body()?.firstOrNull()
-                        ?: User(nama = nama, username = username, email = email)
-
-                    // Simpan cookie sesi ke SharedPreferences
-                    SessionHelper.simpanSesi(this@RegisterActivity, createdUser)
+                val response = com.example.sarvin_tia.data.api.Auth.api.signup(mapOf(
+                    "email" to email, "password" to password,
+                    "data" to mapOf("nama" to nama, "username" to username)))
+                val session = response.body()
+                if (response.isSuccessful && session?.access_token == null) {
+                    AlertDialog.Builder(this@RegisterActivity)
+                        .setTitle("Periksa email Anda")
+                        .setMessage("Periksa kotak masuk dan spam di $email. Jika ada tautan konfirmasi, buka satu kali lalu kembali ke FITLEVEL untuk masuk. Jika sudah terdaftar, langsung masuk.")
+                        .setPositiveButton("Ke halaman masuk") { _, _ -> finish() }
+                        .setCancelable(false).show()
+                } else if (session?.access_token != null) {
+                    com.example.sarvin_tia.data.api.Auth.save(session)
 
                     Toast.makeText(
                         this@RegisterActivity,
@@ -140,23 +121,21 @@ class RegisterActivity : AppCompatActivity() {
                     startActivity(intent)
                     finish()
                 } else {
-                    val errBody = withContext(Dispatchers.IO) {
-                        response.errorBody()?.string()
-                    } ?: "(kosong)"
-                    Log.e("AUTH_API", "Register error ${response.code()}: $errBody")
+                    val message = com.example.sarvin_tia.data.api.RegistrationError.message(
+                        response.code(), response.errorBody()?.string())
                     AlertDialog.Builder(this@RegisterActivity)
-                        .setTitle("Pendaftaran Gagal (${response.code()})")
-                        .setMessage("Pastikan tabel mobile.users di Supabase sudah dibuat.\n\nDetail: $errBody")
-                        .setPositiveButton("OK", null)
-                        .show()
+                        .setTitle("Pendaftaran belum berhasil")
+                        .setMessage(message)
+                        .setPositiveButton("Kembali", null).show()
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
-                Log.e("AUTH_API", "Register exception", e)
+                val message = if (e is java.io.IOException)
+                    "Periksa koneksi internet lalu coba lagi." else "Aplikasi tidak dapat memproses pendaftaran. Coba lagi."
                 AlertDialog.Builder(this@RegisterActivity)
-                    .setTitle("Koneksi Gagal")
-                    .setMessage("Tidak dapat terhubung ke Supabase.\n${e.localizedMessage ?: e.javaClass.simpleName}")
-                    .setPositiveButton("OK", null)
-                    .show()
+                    .setTitle("Pendaftaran belum berhasil")
+                    .setMessage(message).setPositiveButton("OK", null).show()
             } finally {
                 binding.btnRegister.isEnabled = true
                 binding.btnRegister.text = "Daftar Akun"

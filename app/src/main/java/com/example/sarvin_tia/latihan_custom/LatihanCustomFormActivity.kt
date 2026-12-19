@@ -89,8 +89,8 @@ class LatihanCustomFormActivity : AppCompatActivity() {
                         val rawError = withContext(Dispatchers.IO) {
                             response.errorBody()?.string()
                         } ?: "(kosong)"
-                        val infoKey = "Panjang key: ${key.length}, Awal: ${key.take(18)}"
-                        val detailMsg = "HTTP ${response.code()}\n$infoKey\n\nRespon Supabase:\n$rawError"
+
+                        val detailMsg = "HTTP ${response.code()}\n\nRespon Supabase:\n$rawError"
                         Log.e("REST_API", detailMsg)
                         AlertDialog.Builder(this@LatihanCustomFormActivity)
                             .setTitle("Detail Error (${response.code()})")

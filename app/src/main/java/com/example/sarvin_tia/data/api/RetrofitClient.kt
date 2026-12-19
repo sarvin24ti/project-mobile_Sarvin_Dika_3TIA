@@ -18,7 +18,20 @@ object RetrofitClient {
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
-            .retryOnConnectionFailure(true)
+            .retryOnConnectionFailure(false)
+            .addInterceptor { chain ->
+                val token = Auth.prefs.getString("access", null) ?: throw java.io.IOException("Silakan masuk kembali")
+                fun request(key:String) = chain.request().newBuilder()
+                    .header("Accept-Profile","mobile")
+                    .header("Content-Profile","mobile")
+                    .header("Authorization","Bearer $key").header("apikey",API_KEY).build()
+                val result = chain.proceed(request(token))
+                if (result.code() != 401) result else {
+                    result.close()
+                    val fresh = Auth.renew(token) ?: throw java.io.IOException("Sesi berakhir. Keluar lalu masuk kembali.")
+                    chain.proceed(request(fresh))
+                }
+            }
             .build()
     }
 
@@ -34,7 +47,5 @@ object RetrofitClient {
         retrofit.create(LatihanCustomApiService::class.java)
     }
 
-    val userService: UserApiService by lazy {
-        retrofit.create(UserApiService::class.java)
-    }
+    val cloud: CloudApi by lazy { retrofit.create(CloudApi::class.java) }
 }

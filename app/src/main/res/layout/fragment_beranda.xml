@@ -143,7 +143,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:fontFamily="sans-serif-black"
-                                android:text="Tingkat 12"
+                                android:text="Misi hari ini"
                                 android:textColor="@color/white"
                                 android:textSize="34sp" />
                         </LinearLayout>
@@ -165,7 +165,7 @@
                         android:layout_height="10dp"
                         android:layout_marginTop="16dp"
                         android:max="1500"
-                        android:progress="1240"
+                        android:progress="0"
                         android:progressDrawable="@drawable/progress_dark" />
 
                     <LinearLayout
@@ -180,7 +180,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-bold"
-                            android:text="1.240 / 1.500 XP"
+                            android:text="0 / 150 XP"
                             android:textColor="@color/white"
                             android:textSize="13sp" />
 
@@ -188,7 +188,7 @@
                             android:id="@+id/tvXpRemaining"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="260 XP ke tingkat 13"
+                            android:text="150 XP misi tersisa"
                             android:textColor="#CCFFFFFF"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -215,7 +215,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
                             android:fontFamily="sans-serif-bold"
-                            android:text="7 hari beruntun • Kebiasaan baik dimulai"
+                            android:text="Centang misi setelah selesai"
                             android:textColor="@color/white"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -401,7 +401,7 @@
                     android:fontFamily="sans-serif-bold"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="5dp"
-                    android:text="1 dari 3 selesai"
+                    android:text="0 dari 3 selesai"
                     android:textColor="@color/primary_blue"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -451,7 +451,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="6.240 / 6.000 langkah • Selesai"
+                            android:text="Catat secara manual"
                             android:textColor="@color/text_grey"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -468,7 +468,7 @@
                             android:layout_height="wrap_content"
                             android:minWidth="0dp"
                             android:minHeight="0dp"
-                            android:checked="true"
+                            android:checked="false"
                             app:buttonTint="@color/primary_blue"
                             app:buttonIconTint="@color/white" />
 
@@ -654,7 +654,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Seluruh tubuh • 15 mnt • +200 XP"
+                    android:text="Seluruh tubuh • 15 mnt • +50 XP per gerakan selesai"
                     android:textColor="@color/text_grey"
                     android:textSize="12sp" />
             </LinearLayout>

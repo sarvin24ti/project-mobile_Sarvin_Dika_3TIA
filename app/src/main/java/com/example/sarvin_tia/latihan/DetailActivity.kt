@@ -9,7 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.example.sarvin_tia.R
-import com.example.sarvin_tia.data.AppDatabase
+import com.example.sarvin_tia.data.api.Cloud
 import com.example.sarvin_tia.data.entity.Riwayat
 import com.example.sarvin_tia.databinding.ActivityDetailBinding
 import java.text.SimpleDateFormat
@@ -109,8 +109,9 @@ class DetailActivity : AppCompatActivity() {
             selesai = selesai
         )
         val ctx = applicationContext
-        AppDatabase.dbExecutor.execute {
-            AppDatabase.getInstance(ctx).riwayatDao().insert(data)
+        Cloud.run(ctx) {
+            Cloud.insert(data)
+            ui { Toast.makeText(ctx, "Latihan tersimpan", Toast.LENGTH_SHORT).show() }
         }
     }
 
@@ -127,7 +128,7 @@ class DetailActivity : AppCompatActivity() {
                 binding.tvTimer.text = "00:00"
                 // Timer habis = SELESAI
                 simpanRiwayat(totalDetik, true)
-                Toast.makeText(this@DetailActivity, "Selamat! Target tercapai (+50 XP)", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@DetailActivity, "Target tercapai. Mengirim hasil…", Toast.LENGTH_LONG).show()
                 finish()
             }
         }.start()

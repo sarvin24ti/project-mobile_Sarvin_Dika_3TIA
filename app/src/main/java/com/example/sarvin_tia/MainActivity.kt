@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
     private val tabTitles = listOf(
         "FITLEVEL - Beranda",
         "FITLEVEL - Latihan",
-        "FITLEVEL - Perjalananmu",
+        "FITLEVEL - Profil",
         "FITLEVEL - Latihan Kustom"
     )
 
@@ -93,6 +93,16 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        if (intent.action == DailyReminder.OPEN && savedInstanceState == null) {
+            binding.viewPagerMain.setCurrentItem(1,false)
+        }
+        val uid = sharedPref.getString("uid",null)
+        DailyReminder.schedule(this)
+        com.example.sarvin_tia.data.api.Cloud.run(applicationContext) {
+            val profile = api.profile().read().firstOrNull()
+            ui { DailyReminder.apply(applicationContext,uid,profile) }
+        }
+
         // Tutorial Screen: tampil otomatis sekali saat pertama kali masuk
         if (!sharedPref.getBoolean("tutorial_seen", false)) {
             startActivity(Intent(this, TutorialActivity::class.java))
@@ -126,13 +136,8 @@ class MainActivity : AppCompatActivity() {
                 true
             }
             R.id.action_reset -> {
-                sharedPref.edit()
-                    .putBoolean("misi_1", false)
-                    .putBoolean("misi_2", false)
-                    .putBoolean("misi_3", false)
-                    .apply()
                 supportFragmentManager.setFragmentResult("reset_misi", Bundle.EMPTY)
-                Toast.makeText(this, "Misi harian direset", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Meminta reset misi…", Toast.LENGTH_SHORT).show()
                 true
             }
             R.id.action_tentang -> {

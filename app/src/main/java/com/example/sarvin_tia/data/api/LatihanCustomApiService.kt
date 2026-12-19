@@ -13,31 +13,27 @@ import retrofit2.http.Query
 
 interface LatihanCustomApiService {
 
-    @Headers("Accept-Profile: mobile")
-    @GET("latihan_custom")
+    @GET("fit_custom")
     suspend fun getLatihan(
         @Header("apikey") apiKey: String,
         @Query("select") columns: String = "*",
         @Query("order") order: String = "id.desc"
     ): List<LatihanCustom>
 
-    @Headers("Content-Profile: mobile")
-    @POST("latihan_custom")
+    @POST("fit_custom")
     suspend fun addLatihan(
         @Header("apikey") apiKey: String,
         @Body body: Map<String, String>
     ): Response<Unit>
 
-    @Headers("Content-Profile: mobile")
-    @PATCH("latihan_custom")
+    @PATCH("fit_custom")
     suspend fun editLatihan(
         @Header("apikey") apiKey: String,
         @Query("id") idFilter: String,
         @Body body: Map<String, String>
     ): Response<Unit>
 
-    @Headers("Content-Profile: mobile")
-    @DELETE("latihan_custom")
+    @DELETE("fit_custom")
     suspend fun deleteLatihan(
         @Header("apikey") apiKey: String,
         @Query("id") idFilter: String

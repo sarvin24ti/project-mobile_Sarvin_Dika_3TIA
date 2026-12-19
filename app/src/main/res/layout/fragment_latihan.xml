@@ -158,7 +158,7 @@
                                 android:fontFamily="sans-serif-bold"
                                 android:paddingHorizontal="10dp"
                                 android:paddingVertical="4dp"
-                                android:text="+200 XP"
+                                android:text="+50 XP per gerakan selesai"
                                 android:textColor="@color/accent_gold"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -232,7 +232,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="14dp"
-                android:text="Tingkat 12 • 260 XP lagi untuk naik tingkat"
+                android:text="Progres latihan di menu Riwayat"
                 android:textColor="@color/text_grey"
                 android:textSize="12sp" />
         </LinearLayout>

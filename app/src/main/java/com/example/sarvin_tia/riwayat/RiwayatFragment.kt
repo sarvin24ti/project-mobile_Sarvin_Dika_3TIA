@@ -11,7 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.sarvin_tia.data.AppDatabase
+import com.example.sarvin_tia.data.api.Cloud
 import com.example.sarvin_tia.data.entity.Riwayat
 import com.example.sarvin_tia.data.entity.gambarResId
 import com.example.sarvin_tia.databinding.FragmentListBinding
@@ -78,11 +78,12 @@ class RiwayatFragment : Fragment() {
     // READ: ambil semua data dari Room
     private fun muatData() {
         val ctx = requireContext().applicationContext
-        AppDatabase.dbExecutor.execute {
-            val data = AppDatabase.getInstance(ctx).riwayatDao().getAll()
+        Cloud.run(ctx) {
+            val data = Cloud.getAll()
             activity?.runOnUiThread {
                 if (_binding == null) return@runOnUiThread
                 adapter.submitList(data)
+                (activity as? RiwayatActivity)?.showStats(data)
                 binding.tvKosong.visibility = if (data.isEmpty()) View.VISIBLE else View.GONE
             }
         }
@@ -91,8 +92,8 @@ class RiwayatFragment : Fragment() {
     // UPDATE: ubah status selesai / belum selesai
     private fun ubahStatus(item: Riwayat) {
         val ctx = requireContext().applicationContext
-        AppDatabase.dbExecutor.execute {
-            AppDatabase.getInstance(ctx).riwayatDao().update(item.copy(selesai = !item.selesai))
+        Cloud.run(ctx) {
+            Cloud.update(item.copy(selesai = !item.selesai))
             activity?.runOnUiThread { muatData() }
         }
     }
@@ -117,8 +118,8 @@ class RiwayatFragment : Fragment() {
                     Toast.makeText(requireContext(), "Nama tidak boleh kosong", Toast.LENGTH_SHORT).show()
                 } else {
                     val ctx = requireContext().applicationContext
-                    AppDatabase.dbExecutor.execute {
-                        AppDatabase.getInstance(ctx).riwayatDao().update(item.copy(nama = namaBaru))
+                    Cloud.run(ctx) {
+                        Cloud.update(item.copy(nama = namaBaru))
                         activity?.runOnUiThread { muatData() }
                     }
                 }
@@ -134,8 +135,8 @@ class RiwayatFragment : Fragment() {
             .setMessage("Hapus \"${item.nama}\" dari riwayat?")
             .setPositiveButton("Hapus") { _, _ ->
                 val ctx = requireContext().applicationContext
-                AppDatabase.dbExecutor.execute {
-                    AppDatabase.getInstance(ctx).riwayatDao().delete(item)
+                Cloud.run(ctx) {
+                    Cloud.delete(item)
                     activity?.runOnUiThread {
                         muatData()
                         Toast.makeText(ctx, "Riwayat dihapus", Toast.LENGTH_SHORT).show()

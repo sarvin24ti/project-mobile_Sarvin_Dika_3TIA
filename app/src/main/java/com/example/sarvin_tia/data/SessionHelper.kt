@@ -8,28 +8,8 @@ import com.example.sarvin_tia.data.model.User
  */
 object SessionHelper {
 
-    private const val PREF_NAME = "FitLevelPref"
-
-    fun simpanSesi(context: Context, user: User) {
-        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean("isLogin", true)
-            .putLong("user_id", user.id)
-            .putString("username", user.username)
-            .putString("nama", user.nama)
-            .putString("email", user.email)
-            .putString("profil_nama", user.nama)
-            .apply()
-    }
-
     fun hapusSesi(context: Context) {
-        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean("isLogin", false)
-            .remove("user_id")
-            .remove("username")
-            .remove("nama")
-            .remove("email")
-            .apply()
+        com.example.sarvin_tia.DailyReminder.cancel(context)
+        com.example.sarvin_tia.data.api.Auth.logout()
     }
 }

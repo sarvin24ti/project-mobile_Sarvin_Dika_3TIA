@@ -1,5 +1,7 @@
 package com.example.sarvin_tia.beranda
 
+import com.example.sarvin_tia.data.api.Cloud
+import com.example.sarvin_tia.data.api.Mission
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -52,6 +54,11 @@ class BerandaFragment : Fragment() {
         binding.tvAvatarBeranda.text = NetworkHelper.userInitials(savedUser)
 
         val numberFormat = NumberFormat.getInstance(Locale.forLanguageTag("in-ID"))
+        parentFragmentManager.setFragmentResultListener("profile", viewLifecycleOwner) { _, result ->
+            val name = result.getString("nama") ?: return@setFragmentResultListener
+            binding.tvGreeting.text = "Hai, $name 👋"
+            binding.tvAvatarBeranda.text = NetworkHelper.userInitials(name)
+        }
         val updateMissionProgress = {
             var completed = 0
             if (binding.cbMisi1.isChecked) completed++
@@ -59,36 +66,54 @@ class BerandaFragment : Fragment() {
             if (binding.cbMisi3.isChecked) completed++
 
             binding.tvMisiCounter.text = "$completed dari 3 selesai"
-            val currentXp = 1190 + (completed * 50)
-            val remainingXp = (1500 - currentXp).coerceAtLeast(0)
+            val currentXp = completed * 50
+            val remainingXp = (150 - currentXp).coerceAtLeast(0)
             binding.progressXp.progress = currentXp
-            binding.tvXpText.text = "${numberFormat.format(currentXp)} / 1.500 XP"
-            binding.tvXpRemaining.text = "${numberFormat.format(remainingXp)} XP ke tingkat 13"
+            binding.tvXpText.text = "${numberFormat.format(currentXp)} / 150 XP"
+            binding.tvXpRemaining.text = "${numberFormat.format(remainingXp)} XP misi tersisa"
         }
 
-        // Muat status misi tersimpan agar tidak hilang saat Fragment di-recycle ViewPager2
-        binding.cbMisi1.isChecked = sharedPref.getBoolean("misi_1", true)
-        binding.cbMisi2.isChecked = sharedPref.getBoolean("misi_2", false)
-        binding.cbMisi3.isChecked = sharedPref.getBoolean("misi_3", false)
+        val boxes = listOf(binding.cbMisi1,binding.cbMisi2,binding.cbMisi3)
+        binding.progressXp.max = 150
+        var loading = false
+        var saved = Mission(java.time.LocalDate.now().toString(),false,false,false)
+        fun display(m:Mission) {
+            loading = true
+            saved = m
+            boxes.zip(listOf(m.satu,m.dua,m.tiga)).forEach { (box,value) ->
+                box.isChecked = value
+                box.isEnabled = true
+            }
+            updateMissionProgress()
+            loading = false
+        }
+        fun store(m:Mission) {
+            boxes.forEach { it.isEnabled = false }
+            Cloud.run(ctx, { if (_binding != null) display(saved) }) {
+                api.save(m).write()
+                ui { if (_binding != null) display(m) }
+            }
+        }
+        boxes.forEach { box ->
+            box.isEnabled = false
+            box.setOnCheckedChangeListener { _, _ ->
+                if (!loading) store(Mission(java.time.LocalDate.now().toString(),
+                    boxes[0].isChecked,boxes[1].isChecked,boxes[2].isChecked))
+            }
+        }
         updateMissionProgress()
-
-        binding.cbMisi1.setOnCheckedChangeListener { _, isChecked ->
-            sharedPref.edit().putBoolean("misi_1", isChecked).apply()
-            updateMissionProgress()
-        }
-        binding.cbMisi2.setOnCheckedChangeListener { _, isChecked ->
-            sharedPref.edit().putBoolean("misi_2", isChecked).apply()
-            updateMissionProgress()
-        }
-        binding.cbMisi3.setOnCheckedChangeListener { _, isChecked ->
-            sharedPref.edit().putBoolean("misi_3", isChecked).apply()
-            updateMissionProgress()
-        }
-
+        viewLifecycleOwner.lifecycle.addObserver(object:androidx.lifecycle.DefaultLifecycleObserver {
+            override fun onResume(owner:androidx.lifecycle.LifecycleOwner) {
+                val day = java.time.LocalDate.now().toString()
+                boxes.forEach { it.isEnabled = false }
+                Cloud.run(ctx) {
+                    val m = api.missions("eq.$day").read().firstOrNull() ?: Mission(day,false,false,false)
+                    ui { if (_binding != null) display(m) }
+                }
+            }
+        })
         parentFragmentManager.setFragmentResultListener("reset_misi", viewLifecycleOwner) { _, _ ->
-            binding.cbMisi1.isChecked = false
-            binding.cbMisi2.isChecked = false
-            binding.cbMisi3.isChecked = false
+            store(Mission(java.time.LocalDate.now().toString(),false,false,false))
         }
 
         binding.tileLatihan.setOnClickListener { (activity as? MainActivity)?.pilihTab(1) }
